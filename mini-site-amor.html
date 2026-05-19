@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Nosso Amor💙</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cor-fundo: #f8e8f0;
+    --cor-primaria: #e8739a;
+    --cor-secundaria: #7b9fd4;
+    --cor-card: #ffffff;
+    --cor-texto: #3d2b3d;
+    --cor-suave: #fce4ec;
+    --cor-botao: #e8739a;
+    --cor-botao-texto: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--cor-fundo);
+    color: var(--cor-texto);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+  }
+
+  .app {
+    width: 100%;
+    max-width: 420px;
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+    background: var(--cor-fundo);
+  }
+
+  .tela {
+    display: none;
+    width: 100%;
+    min-height: 100vh;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 24px;
+    animation: fadeIn 0.5s ease;
+  }
+  .tela.ativa { display: flex; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .btn-voltar {
+    align-self: flex-start;
+    background: rgba(255,255,255,0.6);
+    border: none;
+    border-radius: 20px;
+    padding: 8px 16px;
+    font-size: 14px;
+    color: var(--cor-primaria);
+    cursor: pointer;
+    margin-bottom: 20px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 600;
+    backdrop-filter: blur(10px);
+  }
+
+  /* TELA 1 - SENHA */
+  #tela-senha {
+    background: linear-gradient(160deg, #f8c8da 0%, #e8a0c0 50%, #c878a0 100%);
+    justify-content: center;
+    gap: 20px;
+  }
+
+  .foto-casal {
+    width: 140px;
+    height: 160px;
+    background: white;
+    border-radius: 4px;
+    padding: 10px 10px 30px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: rotate(-2deg);
+    animation: float 3s ease-in-out infinite;
+    overflow: hidden;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: rotate(-2deg) translateY(0); }
+    50% { transform: rotate(-2deg) translateY(-8px); }
+  }
+
+  .foto-casal img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 2px;
+  }
+
+  .foto-placeholder {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #fce4ec, #f8bbd0);
+    border-radius: 2px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    color: var(--cor-primaria);
+    gap: 6px;
+  }
+
+  .foto-placeholder span {
+    font-size: 10px;
+    color: #c0849a;
+    font-family: 'Nunito', sans-serif;
+    text-align: center;
+    padding: 0 4px;
+  }
+
+  .titulo-senha {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: white;
+    text-align: center;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  }
+
+  .subtitulo-senha {
+    font-size: 13px;
+    color: rgba(255,255,255,0.8);
+    text-align: center;
+    margin-top: -12px;
+  }
+
+  .senha-display {
+    display: flex;
+    gap: 10px;
+    margin: 10px 0;
+  }
+
+  .senha-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.7);
+    background: transparent;
+    transition: all 0.2s;
+  }
+
+  .senha-dot.preenchido {
+    background: white;
+    border-color: white;
+    transform: scale(1.2);
+  }
+
+  .teclado {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    width: 100%;
+    max-width: 280px;
+  }
+
+  .tecla {
+    background: rgba(255,255,255,0.25);
+    border: none;
+    border-radius: 14px;
+    padding: 16px;
+    font-size: 20px;
+    font-weight: 700;
+    color: white;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    transition: all 0.15s;
+    backdrop-filter: blur(5px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  }
+
+  .tecla:active { transform: scale(0.92); background: rgba(255,255,255,0.4); }
+  .tecla.vazio { background: transparent; box-shadow: none; cursor: default; }
+  .tecla.apagar { font-size: 16px; }
+
+  .erro-senha {
+    color: #ff6b6b;
+    background: rgba(255,255,255,0.3);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    display: none;
+  }
+
+  /* TELA 2 - MENU */
+  #tela-menu {
+    background: linear-gradient(160deg, #e8f4ff 0%, #d0e8ff 100%);
+    gap: 20px;
+  }
+
+  .menu-titulo {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    color: #3a5a8a;
+    text-align: center;
+  }
+
+  .menu-subtitulo {
+    font-size: 13px;
+    color: #7a9abc;
+    text-align: center;
+    margin-top: -14px;
+  }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    width: 100%;
+    margin-top: 10px;
+  }
+
+  .menu-card {
+    background: white;
+    border-radius: 20px;
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(100,150,200,0.15);
+    transition: all 0.25s;
+    border: none;
+    font-family: 'Nunito', sans-serif;
+    text-align: center;
+  }
+
+  .menu-card:active { transform: scale(0.95); box-shadow: 0 2px 10px rgba(100,150,200,0.1); }
+
+  .menu-card-emoji { font-size: 32px; }
+  .menu-card-nome { font-size: 14px; font-weight: 700; color: #3a5a8a; }
+  .menu-card-desc { font-size: 11px; color: #9ab0c8; line-height: 1.4; }
+  .menu-card-heart { font-size: 16px; color: var(--cor-primaria); }
+
+  /* TELA 3 - MEMÓRIAS */
+  #tela-memorias {
+    background: linear-gradient(160deg, #e8f4ff 0%, #d0e8ff 100%);
+    gap: 20px;
+  }
+
+  .memorias-titulo {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: #3a5a8a;
+    text-align: center;
+    font-style: italic;
+  }
+
+  .slideshow {
+    width: 100%;
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(100,150,200,0.2);
+    background: white;
+  }
+
+  .slides-container {
+    display: flex;
+    transition: transform 0.4s ease;
+  }
+
+  .slide {
+    min-width: 100%;
+    aspect-ratio: 4/3;
+    background: linear-gradient(135deg, #e8f4ff, #c8e0ff);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 40px;
+    color: #7ab0d0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0; left: 0;
+  }
+
+  .slide-legenda {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    background: linear-gradient(transparent, rgba(0,0,0,0.5));
+    color: white;
+    padding: 20px 16px 12px;
+    font-size: 13px;
+    text-align: center;
+  }
+
+  .slide-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    background: white;
+    border-radius: 0 0 20px 20px;
+  }
+
+  .slide-btn {
+    background: var(--cor-secundaria);
+    border: none;
+    border-radius: 50%;
+    width: 36px; height: 36px;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+  }
+
+  .slide-btn:active { transform: scale(0.9); }
+
+  .slide-dots {
+    display: flex;
+    gap: 6px;
+  }
+
+  .slide-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: #d0e0f0;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+
+  .slide-dot.ativo { background: var(--cor-secundaria); transform: scale(1.3); }
+
+  /* TELA 4 - CALENDÁRIO */
+  #tela-calendario {
+    background: linear-gradient(160deg, #fce4ec 0%, #f8c8da 100%);
+    gap: 20px;
+    justify-content: center;
+  }
+
+  .cal-titulo {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: #a04070;
+    text-align: center;
+  }
+
+  .cal-subtitulo {
+    font-size: 13px;
+    color: #c878a0;
+    text-align: center;
+    margin-top: -14px;
+  }
+
+  .foto-casal-cal {
+    width: 100px; height: 100px;
+    border-radius: 50%;
+    border: 4px solid white;
+    box-shadow: 0 4px 20px rgba(200,120,160,0.3);
+    overflow: hidden;
+    background: linear-gradient(135deg, #fce4ec, #f8bbd0);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+  }
+
+  .foto-casal-cal img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .contador-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+    width: 100%;
+  }
+
+  .contador-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+    width: 100%;
+  }
+
+  .contador-box {
+    background: white;
+    border-radius: 16px;
+    padding: 16px 8px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(200,120,160,0.15);
+  }
+
+  .contador-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    color: #e8739a;
+    font-weight: 700;
+    display: block;
+  }
+
+  .contador-label {
+    font-size: 11px;
+    color: #c090a8;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .cal-mensagem {
+    font-size: 13px;
+    color: #c878a0;
+    text-align: center;
+    font-style: italic;
+  }
+
+  /* TELA 5 - JOGO */
+  #tela-jogo {
+    background: linear-gradient(160deg, #fce4ec 0%, #f8c8da 100%);
+    gap: 16px;
+  }
+
+  .jogo-titulo {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: #a04070;
+    text-align: center;
+  }
+
+  .jogo-subtitulo {
+    font-size: 13px;
+    color: #c878a0;
+    text-align: center;
+    margin-top: -10px;
+  }
+
+  .jogo-info {
+    display: flex;
+    gap: 20px;
+    font-size: 13px;
+    color: #a04070;
+  }
+
+  .jogo-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    width: 100%;
+  }
+
+  .carta {
+    aspect-ratio: 1;
+    border-radius: 12px;
+    cursor: pointer;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.4s;
+  }
+
+  .carta.virada { transform: rotateY(180deg); }
+  .carta.acertada { transform: rotateY(180deg); opacity: 0.7; }
+
+  .carta-frente, .carta-verso {
+    position: absolute;
+    width: 100%; height: 100%;
+    border-radius: 12px;
+    backface-visibility: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .carta-frente {
+    background: linear-gradient(135deg, #f8c8da, #e890b8);
+    font-size: 24px;
+    box-shadow: 0 2px 10px rgba(200,100,150,0.2);
+  }
+
+  .carta-verso {
+    transform: rotateY(180deg);
+    background: white;
+    box-shadow: 0 2px 10px rgba(200,100,150,0.2);
+  }
+
+  .carta-verso img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 12px;
+  }
+
+  .carta-verso .emoji-jogo { font-size: 28px; }
+
+  .btn-reiniciar {
+    background: var(--cor-primaria);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    padding: 12px 28px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    transition: all 0.2s;
+    box-shadow: 0 4px 15px rgba(232,115,154,0.4);
+  }
+
+  .btn-reiniciar:active { transform: scale(0.95); }
+
+  /* TELA 6 - CARTA */
+  #tela-carta {
+    background: linear-gradient(160deg, #e8f4ff 0%, #d0e8ff 100%);
+    gap: 24px;
+    justify-content: center;
+  }
+
+  .envelope-container {
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .envelope {
+    width: 200px;
+    height: 140px;
+    position: relative;
+    animation: pulseEnvelope 2s ease-in-out infinite;
+  }
+
+  @keyframes pulseEnvelope {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+
+  .envelope svg { width: 100%; height: 100%; }
+
+  .envelope-hint {
+    font-size: 13px;
+    color: #7a9abc;
+    text-align: center;
+    animation: blink 2s ease-in-out infinite;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  .carta-conteudo {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    gap: 16px;
+    animation: fadeIn 0.8s ease;
+  }
+
+  .carta-conteudo.aberta { display: flex; }
+
+  .carta-papel {
+    background: white;
+    border-radius: 20px;
+    padding: 28px 24px;
+    box-shadow: 0 4px 20px rgba(100,150,200,0.15);
+    font-size: 15px;
+    line-height: 1.8;
+    color: #3d5a7a;
+    white-space: pre-line;
+  }
+
+  .carta-papel .saudacao {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: #3a5a8a;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .carta-papel .assinatura {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: #3a5a8a;
+    margin-top: 16px;
+    display: block;
+  }
+
+  .musica-container {
+    background: white;
+    border-radius: 20px;
+    padding: 16px;
+    box-shadow: 0 4px 20px rgba(100,150,200,0.15);
+  }
+
+  .musica-label {
+    font-size: 12px;
+    color: #9ab0c8;
+    margin-bottom: 8px;
+    display: block;
+    font-weight: 600;
+  }
+
+  .musica-container iframe {
+    width: 100%;
+    border-radius: 12px;
+    border: none;
+  }
+
+  /* OVERLAY PARABÉNS */
+  .overlay-parabens {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(232,115,154,0.95);
+    z-index: 100;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    animation: fadeIn 0.5s ease;
+  }
+
+  .overlay-parabens.visivel { display: flex; }
+
+  .overlay-parabens h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    color: white;
+    text-align: center;
+  }
+
+  .overlay-parabens p {
+    font-size: 16px;
+    color: rgba(255,255,255,0.9);
+    text-align: center;
+    padding: 0 30px;
+  }
+
+  .confetti {
+    font-size: 40px;
+    animation: spin 1s linear infinite;
+  }
+
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .coracoes {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .coracao {
+    position: absolute;
+    font-size: 20px;
+    animation: subirCoracao linear infinite;
+    opacity: 0;
+  }
+
+  @keyframes subirCoracao {
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.6; }
+    90% { opacity: 0.3; }
+    100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="coracoes" id="coracoes"></div>
+
+  <!-- TELA 1: SENHA -->
+  <div class="tela ativa" id="tela-senha">
+    <div class="foto-casal">
+      <img src="caricatura.png">
+    </div>
+
+    <h1 class="titulo-senha">Nossa Senha🎀</h1>
+    <p class="subtitulo-senha">uma data especial para nós</p>
+
+    <div class="senha-display">
+      <div class="senha-dot" id="dot-0"></div>
+      <div class="senha-dot" id="dot-1"></div>
+      <div class="senha-dot" id="dot-2"></div>
+      <div class="senha-dot" id="dot-3"></div>
+      <div class="senha-dot" id="dot-4"></div>
+      <div class="senha-dot" id="dot-5"></div>
+    </div>
+
+    <p class="erro-senha" id="erro-senha">❌Senha incorreta, tente novamente</p>
+
+    <div class="teclado">
+      <button class="tecla" onclick="digitarSenha('1')">1</button>
+      <button class="tecla" onclick="digitarSenha('2')">2</button>
+      <button class="tecla" onclick="digitarSenha('3')">3</button>
+      <button class="tecla" onclick="digitarSenha('4')">4</button>
+      <button class="tecla" onclick="digitarSenha('5')">5</button>
+      <button class="tecla" onclick="digitarSenha('6')">6</button>
+      <button class="tecla" onclick="digitarSenha('7')">7</button>
+      <button class="tecla" onclick="digitarSenha('8')">8</button>
+      <button class="tecla" onclick="digitarSenha('9')">9</button>
+      <button class="tecla vazio"></button>
+      <button class="tecla" onclick="digitarSenha('0')">0</button>
+      <button class="tecla apagar" onclick="apagarSenha()">⌫</button>
+    </div>
+  </div>
+
+  <!-- TELA 2: MENU -->
+  <div class="tela" id="tela-menu">
+    <h1 class="menu-titulo">Menu do Nosso Amor</h1>
+    <p class="menu-subtitulo">"mas que seja infinito enquanto dure..."" (que dure para sempre)♡</p>
+
+    <div class="menu-grid">
+      <button class="menu-card" onclick="irPara('tela-memorias')">
+        <span class="menu-card-emoji">✨</span>
+        <span class="menu-card-nome">Algumas boas memórias</span>
+        <span class="menu-card-desc">momentos preciosos com você</span>
+        <span class="menu-card-heart">♡</span>
+      </button>
+      <button class="menu-card" onclick="irPara('tela-calendario')">
+        <span class="menu-card-emoji">⏳</span>
+        <span class="menu-card-nome">Calendário do Amor</span>
+        <span class="menu-card-desc">contador de tempo do nosso amor</span>
+        <span class="menu-card-heart">♡</span>
+      </button>
+      <button class="menu-card" onclick="irParaJogo()">
+        <span class="menu-card-emoji">🧩</span>
+        <span class="menu-card-nome">Jogo da Memória</span>
+        <span class="menu-card-desc">tente acertar as fotos</span>
+        <span class="menu-card-heart">♡</span>
+      </button>
+      <button class="menu-card" onclick="irPara('tela-carta')">
+        <span class="menu-card-emoji">💌</span>
+        <span class="menu-card-nome">Notas de Amor</span>
+        <span class="menu-card-desc">mensagem para você</span>
+        <span class="menu-card-heart">♡</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- TELA 3: MEMÓRIAS -->
+  <div class="tela" id="tela-memorias">
+    <button class="btn-voltar" onclick="irPara('tela-menu')">← Voltar</button>
+
+    <h2 class="memorias-titulo">Nossos melhores momentos</h2>
+
+    <div class="slideshow">
+      <div class="slides-container" id="slides">
+
+        <div class="slide">
+          <img src="foto7.jpeg">
+          <div class="slide-legenda">Beijin de borboleta</div>
+        </div>
+
+        <div class="slide">
+          <img src="foto8.jpeg">
+          <div class="slide-legenda">Será que perceberam que eu queria te beijar?</div>
+        </div>
+
+        <div class="slide">
+          <img src="foto9.jpeg">
+          <div class="slide-legenda">Começando o ano bem</div>
+        </div>
+
+        <div class="slide">
+          <img src="foto10.jpeg">
+          <div class="slide-legenda">Na praia do amô com o meu amô</div>
+        </div>
+
+        <div class="slide">
+          <img src="foto4.jpeg">
+          <div class="slide-legenda">Desbravando SP com o meu amor!</div>
+        </div>
+
+        <div class="slide">
+          <img src="foto12.jpeg">
+          <div class="slide-legenda">Prestigiando o meu amor</div>
+        </div>
+
+      </div>
+
+      <div class="slide-nav">
+        <button class="slide-btn" onclick="slidePrev()">←</button>
+        <div class="slide-dots" id="dots"></div>
+        <button class="slide-btn" onclick="slideNext()">→</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TELA 4: CALENDÁRIO -->
+  <div class="tela" id="tela-calendario">
+    <button class="btn-voltar" onclick="irPara('tela-menu')">← Voltar</button>
+
+    <h2 class="cal-titulo">Nossa jornada do amor</h2>
+    <p class="cal-subtitulo">quanto tempo de amor já vivemos?</p>
+
+    <div class="foto-casal-cal"> 
+      <img src="caricatura.png">
+    </div>
+
+    <div class="contador-grid">
+      <div class="contador-box">
+        <span class="contador-num" id="anos">0</span>
+        <span class="contador-label">Anos</span>
+      </div>
+      <div class="contador-box">
+        <span class="contador-num" id="meses">0</span>
+        <span class="contador-label">Meses</span>
+      </div>
+      <div class="contador-box">
+        <span class="contador-num" id="dias">0</span>
+        <span class="contador-label">Dias</span>
+      </div>
+    </div>
+
+    <div class="contador-grid-2">
+      <div class="contador-box">
+        <span class="contador-num" id="horas">0</span>
+        <span class="contador-label">Horas</span>
+      </div>
+      <div class="contador-box">
+        <span class="contador-num" id="minutos">0</span>
+        <span class="contador-label">Minutos</span>
+      </div>
+      <div class="contador-box">
+        <span class="contador-num" id="segundos">0</span>
+        <span class="contador-label">Segundos</span>
+      </div>
+    </div>
+
+    <p class="cal-mensagem">❤️ tempo que os nossos corações batem juntos ❤️</p>
+  </div>
+
+  <!-- TELA 5: JOGO DA MEMÓRIA -->
+  <div class="tela" id="tela-jogo">
+    <button class="btn-voltar" onclick="irPara('tela-menu')">← Voltar</button>
+
+    <h2 class="jogo-titulo">Um joguinho para você</h2>
+    <p class="jogo-subtitulo">tente acertar todas as fotos 💙</p>
+
+    <div class="jogo-info">
+      <span>Tentativas: <strong id="tentativas">0</strong></span>
+      <span>Acertos: <strong id="acertos">0</strong>/6</span>
+    </div>
+
+    <div class="jogo-grid" id="jogo-grid"></div>
+
+    <button class="btn-reiniciar" onclick="iniciarJogo()">🔄 Jogar novamente</button>
+  </div>
+
+  <!-- TELA 6: CARTA -->
+  <div class="tela" id="tela-carta">
+    <button class="btn-voltar" onclick="irPara('tela-menu')">← Voltar</button>
+
+    <div class="envelope-container" id="envelope-btn" onclick="abrirCarta()">
+      <div class="envelope">
+        <svg viewBox="0 0 200 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="200" height="140" rx="12" fill="#7b9fd4"/>
+          <path d="M0 0 L100 75 L200 0Z" fill="#6a8ec3"/>
+          <path d="M0 140 L70 80 M200 140 L130 80" stroke="#5a7eb3" stroke-width="2"/>
+          <text x="100" y="105" text-anchor="middle" fill="white" font-size="28">💌</text>
+        </svg>
+      </div>
+      <p class="envelope-hint">Toque para abrir ✨</p>
+    </div>
+
+    <div class="carta-conteudo" id="carta-conteudo">
+      <div class="carta-papel">
+        <span class="saudacao">Para o amor da minha vida,</span>
+
+Feliz nosso terceiro dia dos namorados juntinhos!
+
+Quero que você saiba o quanto você é especial e incrível pra mim. Cada dia ao seu lado é um presente que guardo no coração.
+Você chegou na minha vida e tudo ficou mais bonito, colorido, mais leve e mais cheio de sentido. Obrigada por cada sorriso, cada abraço, cada momento simples que vira uma memória pra sempre.
+
+Eu te amo com tudo que sou.
+
+        <span class="assinatura">Com todo meu amor ❤️<br>Sua Pumdim</span>
+      </div>
+
+      <div class="musica-container">
+        <span class="musica-label">🎵 Nossa música</span>
+        <iframe
+          src="https://open.spotify.com/embed/track/0MEQNyNQA8huagTIfAnqGC"
+          height="80"
+          allow="autoplay; clipboard-write; encrypted-media; picture-in-picture">
+        </iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- OVERLAY PARABÉNS -->
+  <div class="overlay-parabens" id="overlay-parabens">
+    <span class="confetti">🎉</span>
+    <h2>Você completou!</h2>
+    <p>Que fofura! Você encontrou todos os nossos momentos especiais 💙</p>
+    <button class="btn-reiniciar" onclick="fecharOverlay()">Jogar de novo 🔄</button>
+  </div>
+
+</div>
+
+<script>
+  const SENHA_CORRETA = "240424";
+  const DATA_INICIO = new Date("2024-04-24T18:30:00");
+  const FOTOS_JOGO = ["foto1.jpeg", "foto2.jpeg", "foto3.jpeg", "foto4.jpeg", "foto5.jpeg", "foto6.jpeg"];
+
+  let senhaAtual = "";
+
+  function digitarSenha(num) {
+    if (senhaAtual.length >= 6) return;
+    senhaAtual += num;
+    atualizarDots();
+    if (senhaAtual.length === 6) setTimeout(verificarSenha, 300);
+  }
+
+  function apagarSenha() {
+    senhaAtual = senhaAtual.slice(0, -1);
+    atualizarDots();
+    document.getElementById("erro-senha").style.display = "none";
+  }
+
+  function atualizarDots() {
+    for (let i = 0; i < 6; i++) {
+      document.getElementById(`dot-${i}`).classList.toggle("preenchido", i < senhaAtual.length);
+    }
+  }
+
+  function verificarSenha() {
+    if (senhaAtual === SENHA_CORRETA) {
+      irPara("tela-menu");
+      iniciarContador();
+    } else {
+      document.getElementById("erro-senha").style.display = "block";
+      document.querySelectorAll(".senha-dot").forEach(d => {
+        d.style.background = "#ff6b6b";
+        d.style.borderColor = "#ff6b6b";
+      });
+      setTimeout(() => {
+        senhaAtual = "";
+        atualizarDots();
+        document.querySelectorAll(".senha-dot").forEach(d => {
+          d.style.background = "";
+          d.style.borderColor = "";
+        });
+      }, 800);
+    }
+  }
+
+  function irPara(telaId) {
+    document.querySelectorAll(".tela").forEach(t => t.classList.remove("ativa"));
+    document.getElementById(telaId).classList.add("ativa");
+    window.scrollTo(0, 0);
+  }
+
+  // SLIDESHOW
+  let slideAtual = 0;
+  let totalSlides = 0;
+
+  function iniciarSlideshow() {
+    const slides = document.querySelectorAll(".slide");
+    totalSlides = slides.length;
+    const dotsContainer = document.getElementById("dots");
+    dotsContainer.innerHTML = "";
+    for (let i = 0; i < totalSlides; i++) {
+      const dot = document.createElement("div");
+      dot.className = "slide-dot" + (i === 0 ? " ativo" : "");
+      dot.onclick = () => irParaSlide(i);
+      dotsContainer.appendChild(dot);
+    }
+  }
+
+  function irParaSlide(n) {
+    slideAtual = n;
+    document.getElementById("slides").style.transform = `translateX(-${n * 100}%)`;
+    document.querySelectorAll(".slide-dot").forEach((d, i) => d.classList.toggle("ativo", i === n));
+  }
+
+  function slideNext() { irParaSlide((slideAtual + 1) % totalSlides); }
+  function slidePrev() { irParaSlide((slideAtual - 1 + totalSlides) % totalSlides); }
+
+  window.addEventListener("load", iniciarSlideshow);
+
+  // CONTADOR
+  let intervaloContador;
+
+  function iniciarContador() {
+    if (intervaloContador) clearInterval(intervaloContador);
+    atualizarContador();
+    intervaloContador = setInterval(atualizarContador, 1000);
+  }
+
+ function atualizarContador() {
+  const agora = new Date();
+  const inicio = DATA_INICIO;
+
+  let anos = agora.getFullYear() - inicio.getFullYear();
+  let meses = agora.getMonth() - inicio.getMonth();
+  let dias = agora.getDate() - inicio.getDate();
+
+  if (dias < 0) {
+    meses--;
+    const mesAnterior = new Date(agora.getFullYear(), agora.getMonth(), 0);
+    dias += mesAnterior.getDate();
+  }
+  if (meses < 0) {
+    anos--;
+    meses += 12;
+  }
+
+  const horas = agora.getHours() - inicio.getHours();
+  const minutos = agora.getMinutes() - inicio.getMinutes();
+  const segundos = agora.getSeconds() - inicio.getSeconds();
+
+  const diff = agora - inicio;
+  const segundosTotais = Math.floor(diff / 1000);
+  const minutosTotais = Math.floor(segundosTotais / 60);
+  const horasTotais = Math.floor(minutosTotais / 60);
+
+  document.getElementById("anos").textContent = anos;
+  document.getElementById("meses").textContent = meses;
+  document.getElementById("dias").textContent = dias;
+  document.getElementById("horas").textContent = horasTotais % 24;
+  document.getElementById("minutos").textContent = String(minutosTotais % 60).padStart(2, "0");
+  document.getElementById("segundos").textContent = String(segundosTotais % 60).padStart(2, "0");
+}
+
+  // JOGO DA MEMÓRIA
+  let cartasSelecionadas = [];
+  let cartasAcertadas = 0;
+  let tentativas = 0;
+  let podeClicar = true;
+
+  function irParaJogo() {
+    irPara("tela-jogo");
+    iniciarJogo();
+  }
+
+  function iniciarJogo() {
+    cartasSelecionadas = [];
+    cartasAcertadas = 0;
+    tentativas = 0;
+    podeClicar = true;
+    document.getElementById("tentativas").textContent = 0;
+    document.getElementById("acertos").textContent = 0;
+    document.getElementById("overlay-parabens").classList.remove("visivel");
+
+    const pares = [...FOTOS_JOGO, ...FOTOS_JOGO];
+    pares.sort(() => Math.random() - 0.5);
+
+    const grid = document.getElementById("jogo-grid");
+    grid.innerHTML = "";
+
+    pares.forEach((item, i) => {
+      const carta = document.createElement("div");
+      carta.className = "carta";
+      carta.dataset.valor = item;
+      carta.dataset.index = i;
+      const ehUrl = item.startsWith("http") || item.startsWith("/") || item.includes(".");
+      const verso = ehUrl
+        ? `<div class="carta-verso"><img src="${item}" alt="foto"></div>`
+        : `<div class="carta-verso"><span class="emoji-jogo">${item}</span></div>`;
+      carta.innerHTML = `<div class="carta-frente">💙</div>${verso}`;
+      carta.onclick = () => clicarCarta(carta);
+      grid.appendChild(carta);
+    });
+  }
+
+  function clicarCarta(carta) {
+    if (!podeClicar) return;
+    if (carta.classList.contains("virada") || carta.classList.contains("acertada")) return;
+    if (cartasSelecionadas.length >= 2) return;
+    carta.classList.add("virada");
+    cartasSelecionadas.push(carta);
+    if (cartasSelecionadas.length === 2) {
+      tentativas++;
+      document.getElementById("tentativas").textContent = tentativas;
+      podeClicar = false;
+      if (cartasSelecionadas[0].dataset.valor === cartasSelecionadas[1].dataset.valor) {
+        cartasSelecionadas.forEach(c => c.classList.add("acertada"));
+        cartasSelecionadas = [];
+        cartasAcertadas++;
+        document.getElementById("acertos").textContent = cartasAcertadas;
+        podeClicar = true;
+        if (cartasAcertadas === 6) {
+          setTimeout(() => document.getElementById("overlay-parabens").classList.add("visivel"), 600);
+        }
+      } else {
+        setTimeout(() => {
+          cartasSelecionadas.forEach(c => c.classList.remove("virada"));
+          cartasSelecionadas = [];
+          podeClicar = true;
+        }, 1000);
+      }
+    }
+  }
+
+  function fecharOverlay() {
+    document.getElementById("overlay-parabens").classList.remove("visivel");
+    iniciarJogo();
+  }
+
+  // CARTA
+  function abrirCarta() {
+    document.getElementById("envelope-btn").style.display = "none";
+    document.getElementById("carta-conteudo").classList.add("aberta");
+  }
+
+  // CORAÇÕES FLUTUANTES
+  function criarCoracao() {
+    const container = document.getElementById("coracoes");
+    const coracao = document.createElement("div");
+    coracao.className = "coracao";
+    coracao.textContent = ["💙", "💕", "✨", "❤️", "🌸"][Math.floor(Math.random() * 5)];
+    coracao.style.left = Math.random() * 100 + "%";
+    coracao.style.fontSize = (12 + Math.random() * 16) + "px";
+    coracao.style.animationDuration = (4 + Math.random() * 6) + "s";
+    coracao.style.animationDelay = Math.random() * 4 + "s";
+    container.appendChild(coracao);
+    setTimeout(() => coracao.remove(), 10000);
+  }
+
+  setInterval(criarCoracao, 1500);
+</script>
+</body>
+</html>
